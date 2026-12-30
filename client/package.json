@@ -1,0 +1,5 @@
+{
+  "name": "@hemachain/client",
+  "private": true,
+  "type": "module"
+}

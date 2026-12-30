@@ -8,28 +8,95 @@
   "required": ["product", "facilityType", "features", "rules"],
   "allOf": [
     {
-      "if": { "properties": { "features": { "properties": { "labTesting": { "const": true } }, "required": ["labTesting"] } } },
-      "then": { "properties": { "features": { "properties": { "donorManagement": { "const": true } }, "required": ["donorManagement"] } } },
+      "if": {
+        "properties": {
+          "features": {
+            "properties": { "labTesting": { "const": true } },
+            "required": ["labTesting"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "properties": { "donorManagement": { "const": true } },
+            "required": ["donorManagement"]
+          }
+        }
+      },
       "$comment": "C1: labTesting => donorManagement"
     },
     {
-      "if": { "properties": { "features": { "properties": { "fractionation": { "const": true } }, "required": ["fractionation"] } } },
-      "then": { "properties": { "features": { "properties": { "labTesting": { "const": true } }, "required": ["labTesting"] } } },
+      "if": {
+        "properties": {
+          "features": {
+            "properties": { "fractionation": { "const": true } },
+            "required": ["fractionation"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "properties": { "labTesting": { "const": true } },
+            "required": ["labTesting"]
+          }
+        }
+      },
       "$comment": "C2: fractionation => labTesting"
     },
     {
-      "if": { "properties": { "features": { "properties": { "excursionAlert": { "const": true } }, "required": ["excursionAlert"] } } },
-      "then": { "properties": { "features": { "properties": { "temperatureMonitoring": { "const": true } }, "required": ["temperatureMonitoring"] } } },
+      "if": {
+        "properties": {
+          "features": {
+            "properties": { "excursionAlert": { "const": true } },
+            "required": ["excursionAlert"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "properties": { "temperatureMonitoring": { "const": true } },
+            "required": ["temperatureMonitoring"]
+          }
+        }
+      },
       "$comment": "C3: excursionAlert => temperatureMonitoring"
     },
     {
-      "if": { "properties": { "features": { "properties": { "delivery": { "const": true } }, "required": ["delivery"] } } },
-      "then": { "properties": { "features": { "properties": { "temperatureMonitoring": { "const": true } }, "required": ["temperatureMonitoring"] } } },
+      "if": {
+        "properties": {
+          "features": { "properties": { "delivery": { "const": true } }, "required": ["delivery"] }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "properties": { "temperatureMonitoring": { "const": true } },
+            "required": ["temperatureMonitoring"]
+          }
+        }
+      },
       "$comment": "C4: delivery => temperatureMonitoring"
     },
     {
-      "if": { "properties": { "features": { "properties": { "componentTypes": { "contains": { "const": "TC" } } }, "required": ["componentTypes"] } } },
-      "then": { "properties": { "features": { "properties": { "temperatureMonitoring": { "const": true } }, "required": ["temperatureMonitoring"] } } },
+      "if": {
+        "properties": {
+          "features": {
+            "properties": { "componentTypes": { "contains": { "const": "TC" } } },
+            "required": ["componentTypes"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "properties": { "temperatureMonitoring": { "const": true } },
+            "required": ["temperatureMonitoring"]
+          }
+        }
+      },
       "$comment": "C5: TC in componentTypes => temperatureMonitoring"
     }
   ],
