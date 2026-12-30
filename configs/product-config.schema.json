@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hemachain.local/schemas/product-config.schema.json",
+  "title": "HemaChain Product Configuration",
+  "description": "Skema konfigurasi produk SPL HemaChain (FR-CFG-01). Validasi struktur; batasan lintas-fitur C1-C5/OR/XOR ditegakkan oleh validator runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["product", "facilityType", "features", "rules"],
+  "allOf": [
+    {
+      "if": { "properties": { "features": { "properties": { "labTesting": { "const": true } }, "required": ["labTesting"] } } },
+      "then": { "properties": { "features": { "properties": { "donorManagement": { "const": true } }, "required": ["donorManagement"] } } },
+      "$comment": "C1: labTesting => donorManagement"
+    },
+    {
+      "if": { "properties": { "features": { "properties": { "fractionation": { "const": true } }, "required": ["fractionation"] } } },
+      "then": { "properties": { "features": { "properties": { "labTesting": { "const": true } }, "required": ["labTesting"] } } },
+      "$comment": "C2: fractionation => labTesting"
+    },
+    {
+      "if": { "properties": { "features": { "properties": { "excursionAlert": { "const": true } }, "required": ["excursionAlert"] } } },
+      "then": { "properties": { "features": { "properties": { "temperatureMonitoring": { "const": true } }, "required": ["temperatureMonitoring"] } } },
+      "$comment": "C3: excursionAlert => temperatureMonitoring"
+    },
+    {
+      "if": { "properties": { "features": { "properties": { "delivery": { "const": true } }, "required": ["delivery"] } } },
+      "then": { "properties": { "features": { "properties": { "temperatureMonitoring": { "const": true } }, "required": ["temperatureMonitoring"] } } },
+      "$comment": "C4: delivery => temperatureMonitoring"
+    },
+    {
+      "if": { "properties": { "features": { "properties": { "componentTypes": { "contains": { "const": "TC" } } }, "required": ["componentTypes"] } } },
+      "then": { "properties": { "features": { "properties": { "temperatureMonitoring": { "const": true } }, "required": ["temperatureMonitoring"] } } },
+      "$comment": "C5: TC in componentTypes => temperatureMonitoring"
+    }
+  ],
+  "properties": {
+    "product": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nama produk yang ditampilkan."
+    },
+    "facilityType": {
+      "type": "string",
+      "enum": ["UTD", "BDRS"],
+      "description": "Jenis fasilitas: UTD atau BDRS."
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "componentTypes",
+        "allocation",
+        "donorManagement",
+        "labTesting",
+        "fractionation",
+        "temperatureMonitoring",
+        "excursionAlert",
+        "delivery",
+        "expiryAlert",
+        "csvExport"
+      ],
+      "properties": {
+        "componentTypes": {
+          "type": "array",
+          "description": "OR-group: minimal 1 jenis komponen aktif.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["PRBC", "TC", "FFP"]
+          }
+        },
+        "allocation": {
+          "type": "string",
+          "description": "XOR-group: tepat satu strategi alokasi.",
+          "enum": ["MANUAL", "FEFO"]
+        },
+        "donorManagement": { "type": "boolean" },
+        "labTesting": { "type": "boolean" },
+        "fractionation": { "type": "boolean" },
+        "temperatureMonitoring": { "type": "boolean" },
+        "excursionAlert": { "type": "boolean" },
+        "delivery": { "type": "boolean" },
+        "expiryAlert": { "type": "boolean" },
+        "csvExport": { "type": "boolean" }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expiryWarningDays", "minDonationIntervalDays"],
+      "properties": {
+        "expiryWarningDays": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Ambang hari peringatan kedaluwarsa (FR-EXP-01)."
+        },
+        "minDonationIntervalDays": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Interval minimal antar donor (FR-DON-02)."
+        }
+      }
+    }
+  }
+}
